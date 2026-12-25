@@ -1,0 +1,17 @@
+{
+  "moments": [
+    {
+      "title": "Crash, 20 January 2024",
+      "note": "The price falls for a full day. These trades are synthetic: a script wrote them to test the format.",
+      "from": "2024-01-18T00:00:00Z",
+      "to": "2024-01-23T00:00:00Z",
+      "closeup": { "from": "2024-01-20T10:00:00Z", "to": "2024-01-20T14:00:00Z" }
+    },
+    {
+      "title": "Halt, 10 January 2024",
+      "note": "Three hours without trades. The dataset declares this halt, so the chart can tell it apart from missing data.",
+      "from": "2024-01-09T20:00:00Z",
+      "to": "2024-01-10T20:00:00Z"
+    }
+  ]
+}

@@ -6,7 +6,8 @@
     "node": ">=22"
   },
   "workspaces": [
-    "js"
+    "js",
+    "demo"
   ],
   "scripts": {
     "build": "npm run build --workspaces",
