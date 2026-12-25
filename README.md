@@ -1,40 +1,63 @@
+<div align="center">
+
 # TapeTiles
 
-**Map tiles for market data.** Scroll from years of history down to a single trade, from static files. No database, no API, no server to run.
+**Map tiles for market data**
 
-A map site never sends you the whole planet. It sends the few tiles on your screen, at the zoom level you are looking at. TapeTiles does the same for trades: a Rust program turns trade files into a folder of tiles, any static host serves the folder, and a 17 KB TypeScript reader fetches only what is in view.
+Open 50 million trades in 0.2 seconds, then zoom down to a single one.<br>
+Straight from static files, with no backend.
 
-> **Status: early development.** The parts below work and are tested, but nothing is published yet and the layout may still change.
+[![Tests](https://github.com/3aLaee/tapetiles/actions/workflows/ci.yml/badge.svg)](https://github.com/3aLaee/tapetiles/actions/workflows/ci.yml)
+![Rust](https://img.shields.io/badge/Rust-b7410e?logo=rust&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178c6?logo=typescript&logoColor=white)
+![Apache Parquet](https://img.shields.io/badge/Apache_Parquet-50abf1?logo=apacheparquet&logoColor=white)
+![Reader size](https://img.shields.io/badge/reader-17_KB-2ea44f)
+![Status](https://img.shields.io/badge/status-early_development-orange)
+[![License](https://img.shields.io/badge/license-MIT_or_Apache_2.0-blue)](#license)
+
+<p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/zoom-dark.webp">
+  <img src="docs/zoom-light.webp" width="840" alt="Zooming from 21 months of candles into a crash, down to its single trades">
+</picture>
+</p>
+
+</div>
+
+TapeTiles makes huge trade histories fast to open and fast to explore. Like a map site, it sends only the tiles on your screen. The first chart of 50 million trades is a 59 KB download, where the same trades as CSV are 2 GB.
+
+A Rust program cuts your trade files into tiles, any static host serves them, and a 17 KB TypeScript reader loads them into your chart.
 
 ## How fast is it?
 
-Measured on a synthetic market with 50 million trades. The whole dataset is 494 MB, and the first full view of it downloads 59 KB.
+| Network | First chart | New zoom | Same zoom again |
+|---|---|---|---|
+| 10 Mbps | 225 ms | 246 ms | 1 ms or less |
+| 20 Mbps | 159 ms | 171 ms | 1 ms or less |
+| 100 Mbps | 63 ms | 66 ms | 1 ms or less |
 
-| Network | First view, typical | New zoom, typical | 95% of new zooms within | Zoom already in memory |
-|---|---|---|---|---|
-| 10 Mbps, 80 ms | 225 ms | 246 ms | 335 ms | 1 ms or less |
-| 20 Mbps, 60 ms | 159 ms | 171 ms | 217 ms | 1 ms or less |
-| 100 Mbps, 20 ms | 63 ms | 66 ms | 81 ms | 1 ms or less |
+<sub>Median time to fetch and decode, with 50 million synthetic trades on [simulated networks](bench/measure.mjs). A first visit to a real site also has to set up the connection.</sub>
 
-Each row covers 12 sessions with 70 zooms that needed the network. The networks are simulated, without the cost of setting up a connection, so a first visit to a real site is slower. Times cover fetching and decoding, not drawing. Repeat the test with [`bench/measure.mjs`](bench/measure.mjs).
+Packing is fast too: 50 million trades take about a minute on a desktop PC.
 
-Packing those 50 million trades took 55 seconds on a busy desktop PC. Checking all of them again took 10 to 13 seconds.
+## How does it compare?
 
-## Quick start
+Zooming all the way in downloads 3,000 times less than the same trades as CSV, and over 450 times less than Parquet.
 
-You need [Rust](https://rustup.rs) and Node 22 or later. Build the program and pack some trades:
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/download-dark.svg">
+  <img src="docs/download-light.svg" width="800" alt="Download needed to zoom from 21 months to single trades: CSV 1,953 MB, gzipped CSV 408 MB, Parquet 299 MB, TapeTiles 0.6 MB">
+</picture>
 
-```bash
-cargo install --path crates/cli
+## Input
 
-tapetiles pack trades.csv --source csv --symbol BTC-USD --side-column side --output btc-usd
-tapetiles verify btc-usd
-tapetiles serve btc-usd
-```
+| `--source` | Files |
+|---|---|
+| `csv` | CSV with a header row, plain or in a `.zip` |
+| `parquet` | Parquet with one row per trade |
+| `binance-spot` | Binance spot `trades` downloads (not yet tested with real files) |
 
-`serve` is for trying things out on your own computer. To publish a dataset, upload its folder to any static host.
-
-`trades.csv` needs a header and one row per trade, oldest first. Times are numbers: seconds, milliseconds, microseconds or nanoseconds since 1970. The layout stores microseconds, so finer times are refused unless you add `--shorten-times`.
+One row per trade, oldest first:
 
 ```csv
 time,price,qty,side
@@ -43,78 +66,17 @@ time,price,qty,side
 1704187801480,42149.90,0.031,sell
 ```
 
-Then read it from a page:
-
-```ts
-import { open } from 'tapetiles'
-
-const market = await open('http://localhost:8080/manifest.json')
-const { first, end } = market.info
-
-// Bars or single trades, whichever suits the width of the chart.
-const view = await market.view({ from: first, to: end, width: 1200 })
-```
-
-The reader works with any chart library. For lightweight-charts there is a ready-made connection that loads more detail as the user zooms. See the [reader's documentation](js/README.md).
-
-To try the demo with the test data in this repository:
+Pack it and serve it, with [Rust](https://rustup.rs) installed:
 
 ```bash
-npm ci
-npm run dev -w demo
+cargo install --path crates/cli
+
+tapetiles pack trades.csv --source csv --symbol BTC-USD --side-column side --output btc-usd
+tapetiles serve btc-usd
 ```
 
-## What you get
+Then show it in your own chart with the [TypeScript reader](js/README.md).
 
-- **Exact numbers.** Prices, quantities and totals are stored and added up as integers with a fixed number of decimals. The browser turns each result into an ordinary number once, at the end. The packer never sorts, drops or repairs anything on its own. Input it cannot store exactly is an error that names the file and row.
-- **A dataset you can check.** `tapetiles verify` checks every file's hash, then recomputes every bar from the trades and compares them all.
-- **Any timeframe.** Bars are stored at up to seven levels, from one second to one day. Others, such as 7 minutes, are built from them and are still exact.
-- **Volume by price** for footprint charts, when you pack with `--bin-size`.
-- **No new file format.** The tiles are ordinary Parquet files with a `manifest.json`, so your research tools read them too:
+## License
 
-  ```sql
-  SELECT side, count(*), sum(qty) FROM 'btc-usd/trades/*.parquet' GROUP BY side;
-  ```
-
-- **Cheap hosting.** Data files never change once written, so they can be cached for ever. The host needs to support Range requests, and CORS if the page is on another domain.
-
-## Input
-
-| `--source` | Files |
-|---|---|
-| `csv` | CSV with a header row, plain or in a `.zip` |
-| `parquet` | Parquet with one row per trade, uncompressed or with Snappy or gzip |
-| `binance-spot` | Binance spot `trades` downloads. Tested only with made-up files so far |
-
-Another exchange is one Rust trait to implement, [`TradeSource`](crates/pack/src/source/mod.rs). Check what you may do with data before you publish it: many exchanges do not allow you to share their downloads.
-
-## What it is not
-
-- **Not live.** It is for historical data. Adding new trades means packing again.
-- **Not for one-minute candles alone.** If you do not need single trades or volume by price, a plain file of candles is simpler.
-- **Not a chart.** It feeds the chart you already use.
-- **One instrument per dataset.** There is no order book data.
-
-## In this repository
-
-| Folder | Contents |
-|---|---|
-| [`spec`](spec/LAYOUT.md) | The layout, a JSON Schema for the manifest, and test data with an independent Python writer |
-| `crates/core` | Exact bars, bins, timeframes and the manifest |
-| `crates/pack`, `crates/read` | Writing, reading and verifying datasets in Rust |
-| `crates/cli` | The `tapetiles` program |
-| [`js`](js/README.md) | The TypeScript reader and the lightweight-charts connection |
-| `demo` | The demo page |
-| `bench` | A synthetic market of any size, and the speed test |
-
-```bash
-cargo test --workspace                          # Rust
-npm run build && npm run check && npm test      # TypeScript
-scripts/end-to-end.sh target/debug/tapetiles    # Rust writes, TypeScript reads
-```
-
-On Windows, avoid the `x86_64-pc-windows-gnu` toolchain with its bundled linker. The programs it built crashed when they closed a file.
-
-## Licence
-
-Code is available under [MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer. The layout in `spec/LAYOUT.md`, its schema and the test data are [CC0](https://creativecommons.org/publicdomain/zero/1.0/): use them for anything.
+[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer. The [file layout](spec/LAYOUT.md) and the test data are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
