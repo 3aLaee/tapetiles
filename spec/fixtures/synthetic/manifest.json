@@ -1,0 +1,282 @@
+{
+  "format": "tapetiles",
+  "version": 1,
+  "generator": "spec/reference/build.py",
+  "symbol": "SYNTH-USD",
+  "base": "SYNTH",
+  "quote": "USD",
+  "price_decimals": 2,
+  "qty_decimals": 6,
+  "first": 1703894400000000,
+  "last": 1706918152929642,
+  "trades": {
+    "rows": 96751,
+    "has_ids": true,
+    "files": [
+      {
+        "path": "trades/2023-12-000-c30d6b327f71094e.parquet",
+        "sha256": "c30d6b327f71094e5e9dece748143dfe936009b5b8a34820f40a6001a6d30e47",
+        "rows": 5366,
+        "first": 1703894400000000,
+        "last": 1704067110742261,
+        "bytes": 36049,
+        "footer_bytes": 454
+      },
+      {
+        "path": "trades/2024-01-000-16e858c9ede231bf.parquet",
+        "sha256": "16e858c9ede231bfcef7a47a58b0694df3d8e780ffc6e214a0ce31bf36b49217",
+        "rows": 85996,
+        "first": 1704067343158376,
+        "last": 1706745458562534,
+        "bytes": 563413,
+        "footer_bytes": 1924
+      },
+      {
+        "path": "trades/2024-02-000-2f272de2ace0f603.parquet",
+        "sha256": "2f272de2ace0f603379d0c4cc6e1b4230c247a6b95b97d9ce53bfda953308caf",
+        "rows": 5389,
+        "first": 1706745716980417,
+        "last": 1706918152929642,
+        "bytes": 36171,
+        "footer_bytes": 454
+      }
+    ]
+  },
+  "levels": [
+    {
+      "name": "1s",
+      "step": 1000000,
+      "rows": 8401,
+      "files": [
+        {
+          "path": "bars/1s/2023-12-000-a914da6cf829e6f5.parquet",
+          "sha256": "a914da6cf829e6f546e75b315e8a952b444f0b5dd2226c05cd0c00c62722fd2d",
+          "rows": 487,
+          "first": 1703894400000000,
+          "last": 1704067110000000,
+          "bytes": 14406,
+          "footer_bytes": 858
+        },
+        {
+          "path": "bars/1s/2024-01-000-6cd57e21eb01a26d.parquet",
+          "sha256": "6cd57e21eb01a26d5a3ee4a8230549e735ff99488684a176a7ad02e3ee82fb98",
+          "rows": 7435,
+          "first": 1704067343000000,
+          "last": 1706745458000000,
+          "bytes": 198281,
+          "footer_bytes": 1394
+        },
+        {
+          "path": "bars/1s/2024-02-000-b25837b36ce0063a.parquet",
+          "sha256": "b25837b36ce0063a960db9832f1254b571369c250cc287b1bef7499cbf940658",
+          "rows": 479,
+          "first": 1706745716000000,
+          "last": 1706918152000000,
+          "bytes": 14254,
+          "footer_bytes": 858
+        }
+      ]
+    },
+    {
+      "name": "10s",
+      "step": 10000000,
+      "rows": 7768,
+      "files": [
+        {
+          "path": "bars/10s/2023-12-000-bd1fc3e34b8b8828.parquet",
+          "sha256": "bd1fc3e34b8b88286c9e9ccee7b4161d6a554cb3b801f761716dfe877124be12",
+          "rows": 442,
+          "first": 1703894400000000,
+          "last": 1704067110000000,
+          "bytes": 12932,
+          "footer_bytes": 857
+        },
+        {
+          "path": "bars/10s/2024-01-000-052ba8a8f2937f3f.parquet",
+          "sha256": "052ba8a8f2937f3f15ff935ee4573dd3fb2aacde50cb3ad4bc5a1858c2f43832",
+          "rows": 6891,
+          "first": 1704067340000000,
+          "last": 1706745450000000,
+          "bytes": 178755,
+          "footer_bytes": 1393
+        },
+        {
+          "path": "bars/10s/2024-02-000-a7e6eb84bcddbd94.parquet",
+          "sha256": "a7e6eb84bcddbd9454637c79c230585b97ee3ca072327136330b3723155f4a8d",
+          "rows": 435,
+          "first": 1706745710000000,
+          "last": 1706918150000000,
+          "bytes": 12676,
+          "footer_bytes": 857
+        }
+      ]
+    },
+    {
+      "name": "1m",
+      "step": 60000000,
+      "rows": 7477,
+      "files": [
+        {
+          "path": "bars/1m/2023-12-000-1f6e3bff5272edb9.parquet",
+          "sha256": "1f6e3bff5272edb95abc530d78432cc3e17dbcfc74f4b9192ba880deac4329ea",
+          "rows": 429,
+          "first": 1703894400000000,
+          "last": 1704067080000000,
+          "bytes": 12353,
+          "footer_bytes": 857
+        },
+        {
+          "path": "bars/1m/2024-01-000-03a95a9471878bb4.parquet",
+          "sha256": "03a95a9471878bb4eb15cbd45a92839d86f55ba3e5ef5f9e0e8c2dc920d1df43",
+          "rows": 6627,
+          "first": 1704067320000000,
+          "last": 1706745420000000,
+          "bytes": 168042,
+          "footer_bytes": 1392
+        },
+        {
+          "path": "bars/1m/2024-02-000-9264ebc7bb6803f3.parquet",
+          "sha256": "9264ebc7bb6803f37ff281e2e0c312e8a1b2bb38d8f2e4ebb5c179804dbe99fa",
+          "rows": 421,
+          "first": 1706745660000000,
+          "last": 1706918100000000,
+          "bytes": 12193,
+          "footer_bytes": 857
+        }
+      ]
+    },
+    {
+      "name": "5m",
+      "step": 300000000,
+      "rows": 6223,
+      "files": [
+        {
+          "path": "bars/5m/2023-000-19b44669f04213cb.parquet",
+          "sha256": "19b44669f04213cb913074cdc2fa1d195b5175fbdaae277e802cf4863806e639",
+          "rows": 362,
+          "first": 1703894400000000,
+          "last": 1704066900000000,
+          "bytes": 10366,
+          "footer_bytes": 855
+        },
+        {
+          "path": "bars/5m/2024-000-de20aa59f51e4f29.parquet",
+          "sha256": "de20aa59f51e4f2933de623352a916af861b4f8d20113a840b22c3b1f137cf0d",
+          "rows": 5861,
+          "first": 1704067200000000,
+          "last": 1706918100000000,
+          "bytes": 146224,
+          "footer_bytes": 1384
+        }
+      ]
+    },
+    {
+      "name": "30m",
+      "step": 1800000000,
+      "rows": 1674,
+      "files": [
+        {
+          "path": "bars/30m/2023-000-0bb2447e65df423e.parquet",
+          "sha256": "0bb2447e65df423e5da1c8e6670747e08467ec0bf1a6fe6b04867a25fb1266ff",
+          "rows": 96,
+          "first": 1703894400000000,
+          "last": 1704065400000000,
+          "bytes": 3672,
+          "footer_bytes": 853
+        },
+        {
+          "path": "bars/30m/2024-000-085d24f7c56fda9b.parquet",
+          "sha256": "085d24f7c56fda9bdc82ce584ebb8add62ffd470d509dbd5c1b127c8f996efe0",
+          "rows": 1578,
+          "first": 1704067200000000,
+          "last": 1706916600000000,
+          "bytes": 40665,
+          "footer_bytes": 862
+        }
+      ]
+    },
+    {
+      "name": "4h",
+      "step": 14400000000,
+      "rows": 210,
+      "files": [
+        {
+          "path": "bars/4h/all-000-c334bf51c1dcb0c9.parquet",
+          "sha256": "c334bf51c1dcb0c92f57f4d85a65f7967da58a86d6ada925d2d82522fae67768",
+          "rows": 210,
+          "first": 1703894400000000,
+          "last": 1706904000000000,
+          "bytes": 7239,
+          "footer_bytes": 854
+        }
+      ]
+    },
+    {
+      "name": "1d",
+      "step": 86400000000,
+      "rows": 35,
+      "files": [
+        {
+          "path": "bars/1d/all-000-98d1e0f5ec8e6159.parquet",
+          "sha256": "98d1e0f5ec8e6159636fdc3b4e9911f39d3579ecd044aab80598d3a891a74150",
+          "rows": 35,
+          "first": 1703894400000000,
+          "last": 1706832000000000,
+          "bytes": 2346,
+          "footer_bytes": 841
+        }
+      ]
+    }
+  ],
+  "bins": {
+    "step": 60000000,
+    "bin_size": 50,
+    "rows": 29747,
+    "files": [
+      {
+        "path": "bins/1m/2023-12-000-cf00215846aebf95.parquet",
+        "sha256": "cf00215846aebf95c09964df9e1e96e1aebd0a7e11d27049cea4c87042ce84b0",
+        "rows": 1697,
+        "first": 1703894400000000,
+        "last": 1704067080000000,
+        "bytes": 20174,
+        "footer_bytes": 574
+      },
+      {
+        "path": "bins/1m/2024-01-000-6c377125b0cfd5dd.parquet",
+        "sha256": "6c377125b0cfd5ddda1da44b4831a372b80e6d7b55116e4e9512c09e04932620",
+        "rows": 26416,
+        "first": 1704067320000000,
+        "last": 1706745420000000,
+        "bytes": 293903,
+        "footer_bytes": 1638
+      },
+      {
+        "path": "bins/1m/2024-02-000-53c37881173f0580.parquet",
+        "sha256": "53c37881173f05804a7b1033940e48efbc240744988c8e41316e02035bfd5b3e",
+        "rows": 1634,
+        "first": 1706745660000000,
+        "last": 1706918100000000,
+        "bytes": 19071,
+        "footer_bytes": 574
+      }
+    ]
+  },
+  "gaps": [
+    {
+      "from": 1704866400000000,
+      "to": 1704877200000000,
+      "kind": "halt",
+      "note": "Synthetic halt"
+    }
+  ],
+  "source": {
+    "name": "Synthetic trades",
+    "synthetic": true,
+    "url": null,
+    "licence": "CC0-1.0",
+    "attribution": null,
+    "changes": null,
+    "inputs": []
+  }
+}

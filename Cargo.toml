@@ -1,0 +1,43 @@
+[workspace]
+resolver = "3"
+members = ["crates/core", "crates/pack", "crates/read", "crates/cli", "bench"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/3aLaee/tapetiles"
+publish = false
+
+[workspace.dependencies]
+tapetiles-core = { path = "crates/core" }
+tapetiles-pack = { path = "crates/pack" }
+tapetiles-read = { path = "crates/read" }
+anyhow = "1"
+clap = { version = "4", features = ["derive"] }
+csv = "1"
+parquet = { version = "60.2", default-features = false, features = ["snap"] }
+proptest = { version = "1", default-features = false, features = ["std"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+tempfile = "3"
+thiserror = "2"
+zip = { version = "9", default-features = false, features = ["deflate-flate2-zlib-rs"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+cast_possible_truncation = "warn"
+cast_possible_wrap = "warn"
+cast_sign_loss = "warn"
+float_arithmetic = "warn"
+unwrap_used = "warn"
+
+[profile.release]
+lto = "thin"
+
+[profile.dev]
+debug = "line-tables-only"

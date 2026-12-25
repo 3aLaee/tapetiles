@@ -1,0 +1,17 @@
+[package]
+name = "tapetiles-bench"
+description = "Generates synthetic datasets for measuring TapeTiles"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+publish.workspace = true
+
+[dependencies]
+anyhow.workspace = true
+clap.workspace = true
+tapetiles-core.workspace = true
+tapetiles-pack.workspace = true
+
+[lints.rust]
+unsafe_code = "forbid"

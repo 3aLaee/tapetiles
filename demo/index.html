@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f7fafa" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#14232c" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Scroll from a full trade history down to single trades, read straight from static files."
+    />
+    <title>TapeTiles: map tiles for market data</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath fill='%23f7fafa' d='M0 0h16v16H0z'/%3E%3Cpath fill='%2316252d' d='M1 11h5v4H1zM10 11h5v4h-5zM11 1h4v4h-4z'/%3E%3Cpath fill='%231f6fae' d='M3 4h3v5H3z'/%3E%3Cpath fill='%23b0720c' d='M7 2h3v5H7z'/%3E%3C/svg%3E"
+    />
+    <link rel="stylesheet" href="/src/style.css" />
+    <script type="module" src="/src/main.ts"></script>
+  </head>
+  <body>
+    <main>
+      <!-- biome-ignore lint/a11y/noInteractiveElementToNoninteractiveRole: the chart handles its own keys, which is what this role announces -->
+      <canvas
+        id="chart"
+        tabindex="0"
+        role="application"
+        aria-label="Trade chart"
+        aria-describedby="chart-help"
+      ></canvas>
+      <canvas id="pointer" aria-hidden="true"></canvas>
+      <p id="chart-help" class="unseen">
+        Left and right arrow keys move through time. Up and down arrow keys zoom in and out. Comma and
+        full stop read the previous and next bar or trade. Zero shows the full history. V turns volume
+        by price on or off.
+      </p>
+      <p id="announcer" class="unseen" aria-live="polite"></p>
+      <div id="notice" role="status" hidden>
+        <p id="notice-text"></p>
+        <button id="notice-action" type="button" hidden></button>
+      </div>
+    </main>
+
+    <header id="above">
+      <div class="brand">
+        <h1>TapeTiles</h1>
+        <p>Map tiles for market data.</p>
+      </div>
+      <nav id="places" aria-label="Places in this dataset"></nav>
+      <div class="tools">
+        <button id="footprint" type="button" aria-pressed="false" hidden>Volume by price</button>
+        <button id="open-use" type="button" hidden>Use it in your app</button>
+      </div>
+      <div class="title">
+        <div class="sheet">
+          <h2><span id="symbol"></span> <span id="synthetic" hidden>Synthetic data, not a real market</span></h2>
+          <p id="range"></p>
+          <p id="reading"></p>
+        </div>
+        <ul id="key" aria-label="Colours" hidden>
+          <li><span class="swatch rising"></span>Up, or bought</li>
+          <li><span class="swatch falling"></span>Down, or sold</li>
+          <li id="unknown-key" hidden><span class="swatch sideless"></span>Side unknown</li>
+          <li id="dot-key" hidden><span id="dot-size"></span><span id="dot-text"></span></li>
+        </ul>
+      </div>
+    </header>
+
+    <footer id="below">
+      <dl id="counters">
+        <div><dt>Dataset</dt><dd id="count-total">...</dd></div>
+        <div><dt>Downloaded</dt><dd id="count-bytes">...</dd></div>
+        <div><dt>Requests</dt><dd id="count-requests">...</dd></div>
+        <div><dt>Server</dt><dd>none</dd></div>
+      </dl>
+      <p id="credit"></p>
+      <figure id="files" hidden>
+        <canvas id="tiles" role="img" aria-label="Files in this dataset"></canvas>
+        <figcaption>Files in this dataset, coarse to fine. Filled parts have been downloaded.</figcaption>
+      </figure>
+    </footer>
+
+    <dialog id="use" aria-labelledby="use-title">
+      <h2 id="use-title">Use it in your app</h2>
+      <p>
+        Put the dataset folder on any static host that supports Range requests. This code loads what
+        the chart shows right now.
+      </p>
+      <pre><code id="use-code"></code></pre>
+      <div class="actions">
+        <button id="use-copy" type="button">Copy code</button>
+        <button id="use-close" type="button">Close</button>
+      </div>
+      <p id="use-copied" role="status"></p>
+    </dialog>
+    <noscript>This page draws its chart with JavaScript, which is turned off.</noscript>
+  </body>
+</html>

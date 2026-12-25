@@ -1,0 +1,506 @@
+:root {
+  color-scheme: light;
+  --paper: #f7fafa;
+  --ink: #16252d;
+  --ink-soft: #4d5f69;
+  --line: #dde6e9;
+  --tile: #ccd8dd;
+  --buy: #1f6fae;
+  --sell: #b0720c;
+  --unknown: #71808a;
+  --note: #a8267a;
+  --type: Bahnschrift, "Avenir Next", Roboto, system-ui, sans-serif;
+  --type-name: Bahnschrift, "DIN Alternate", "Avenir Next", Roboto, system-ui, sans-serif;
+  --type-code: ui-monospace, "Cascadia Mono", Menlo, Consolas, monospace;
+  --edge: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    color-scheme: dark;
+    --paper: #14232c;
+    --ink: #e4edf0;
+    --ink-soft: #9ab0bb;
+    --line: #223642;
+    --tile: #2f4653;
+    --buy: #4a9ad6;
+    --sell: #c98d2b;
+    --unknown: #8595a0;
+    --note: #e78fc3;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 14px / 1.4 var(--type);
+  font-variant-numeric: tabular-nums;
+}
+
+h1,
+h2,
+p,
+dl,
+dd,
+ul,
+figure,
+pre {
+  margin: 0;
+  padding: 0;
+}
+
+ul {
+  list-style: none;
+}
+
+.unseen {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+:focus-visible {
+  outline: 3px solid var(--note);
+  outline-offset: 2px;
+}
+
+#chart,
+#pointer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+#chart {
+  cursor: crosshair;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+#chart:focus-visible {
+  outline-offset: -4px;
+}
+
+#chart.dragging {
+  cursor: grabbing;
+}
+
+#pointer {
+  pointer-events: none;
+}
+
+button {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--ink-soft);
+  border-radius: 2px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: var(--ink);
+  background: var(--line);
+}
+
+button[aria-pressed="true"] {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+#above {
+  position: fixed;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px 32px;
+  align-items: center;
+  padding: 16px var(--edge) 10px;
+}
+
+.brand h1 {
+  font: 600 24px / 1.1 var(--type-name);
+}
+
+.brand p {
+  color: var(--ink-soft);
+}
+
+#places {
+  display: flex;
+}
+
+/* One continuous row: these are places on the same chart. */
+#places button:not(:first-child) {
+  margin-left: -1px;
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+#places button:not(:last-child) {
+  border-top-right-radius: 0;
+  border-bottom-right-radius: 0;
+}
+
+#places button:focus-visible {
+  z-index: 1;
+}
+
+.tools {
+  display: flex;
+  gap: 8px;
+}
+
+.title {
+  display: flex;
+  grid-column: 1 / -1;
+  gap: 24px;
+  align-items: end;
+  justify-content: space-between;
+}
+
+.sheet {
+  min-width: 0;
+}
+
+.sheet h2 {
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+#synthetic {
+  margin-left: 6px;
+  color: var(--note);
+  font-size: 14px;
+}
+
+#range {
+  min-height: 1.4em;
+}
+
+#reading {
+  min-height: 1.4em;
+  overflow: hidden;
+  color: var(--ink-soft);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+#reading.caption {
+  color: var(--ink);
+}
+
+#reading b {
+  margin-right: 10px;
+  color: var(--ink);
+  font-weight: 600;
+}
+
+#key:not([hidden]) {
+  display: flex;
+  flex: none;
+  gap: 4px 16px;
+  color: var(--ink-soft);
+}
+
+#key li:not([hidden]) {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.swatch {
+  width: 10px;
+  height: 10px;
+}
+
+.rising {
+  border: 2px solid var(--buy);
+}
+
+.falling {
+  background: var(--sell);
+}
+
+.sideless {
+  background: var(--unknown);
+}
+
+#dot-size {
+  border: 1px solid var(--ink-soft);
+  border-radius: 50%;
+}
+
+#notice {
+  position: fixed;
+  top: calc((var(--plot-top, 30vh) + var(--plot-bottom, 70vh)) / 2);
+  left: 50%;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  align-items: center;
+  width: max-content;
+  max-width: min(60ch, calc(100vw - 48px));
+  padding: 12px 14px;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  transform: translate(-50%, -50%);
+  overflow-wrap: anywhere;
+}
+
+#notice:not([hidden]) {
+  display: flex;
+}
+
+/* A problem that leaves the chart usable stays out of its way. */
+#notice.aside {
+  top: auto;
+  bottom: calc(100vh - var(--plot-bottom, 70vh) + 12px);
+  transform: translate(-50%, 0);
+}
+
+#below {
+  position: fixed;
+  inset: auto 0 0;
+  display: grid;
+  grid-template-columns: max-content minmax(240px, 46%);
+  gap: 6px 40px;
+  align-content: center;
+  justify-content: space-between;
+  padding: 10px var(--edge) calc(14px + env(safe-area-inset-bottom));
+}
+
+#counters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 26px;
+  align-self: end;
+  font-size: 18px;
+}
+
+#counters div {
+  display: flex;
+  gap: 7px;
+}
+
+#counters dt {
+  color: var(--ink-soft);
+}
+
+#counters dd {
+  font-weight: 600;
+}
+
+/* A long credit wraps under the counters and does not widen their column. */
+#credit {
+  grid-column: 1;
+  width: 0;
+  min-width: 100%;
+  align-self: start;
+  color: var(--ink-soft);
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 2px;
+}
+
+#files:not([hidden]) {
+  grid-row: 1 / 3;
+  grid-column: 2;
+}
+
+#tiles {
+  display: block;
+  width: 100%;
+  height: 84px;
+}
+
+#below figcaption {
+  color: var(--ink-soft);
+  font-size: 12px;
+}
+
+dialog {
+  width: min(640px, calc(100vw - 32px));
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 22px 24px;
+  border: 1px solid var(--ink);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+dialog::backdrop {
+  background: rgb(10 20 26 / 45%);
+}
+
+#use h2 {
+  margin-bottom: 6px;
+  font-size: 20px;
+}
+
+dialog pre {
+  margin: 16px 0;
+  padding: 14px;
+  overflow-wrap: anywhere;
+  background: var(--line);
+  font: 13px / 1.5 var(--type-code);
+  white-space: pre-wrap;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+}
+
+#use-copied {
+  min-height: 1.4em;
+  margin-top: 8px;
+  color: var(--ink-soft);
+}
+
+@media (pointer: coarse) {
+  button {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 899px) {
+  :root {
+    --edge: 12px;
+  }
+
+  #above {
+    grid-template-columns: 1fr auto;
+    gap: 8px 12px;
+    padding-top: calc(10px + env(safe-area-inset-top));
+    padding-bottom: 8px;
+  }
+
+  .tools {
+    display: contents;
+  }
+
+  #open-use {
+    grid-row: 1;
+    grid-column: 2;
+  }
+
+  #places {
+    grid-row: 2;
+    grid-column: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  #footprint {
+    grid-row: 2;
+    grid-column: 2;
+  }
+
+  .title {
+    display: block;
+  }
+
+  #key {
+    flex-wrap: wrap;
+  }
+
+  #below {
+    grid-template-columns: 1fr;
+    gap: 6px;
+    padding-top: 6px;
+  }
+
+  #files:not([hidden]) {
+    grid-row: auto;
+    grid-column: 1;
+  }
+
+  #counters {
+    gap: 0 16px;
+    font-size: 15px;
+  }
+
+  #credit {
+    font-size: 12px;
+  }
+
+  #tiles {
+    height: 76px;
+  }
+}
+
+/* While something is being read on a small screen, the reading takes the place of the key. */
+@media (max-width: 639px) {
+  .brand h1 {
+    font-size: 21px;
+  }
+
+  .sheet h2 {
+    font-size: 16px;
+  }
+
+  #synthetic {
+    font-size: 13px;
+  }
+
+  #reading,
+  #key {
+    font-size: 13px;
+  }
+
+  #key {
+    min-height: 2.8em;
+    align-content: start;
+  }
+
+  #reading {
+    min-height: 2.8em;
+    white-space: normal;
+  }
+
+  #above:not(.reading) #reading,
+  #above.reading #key:not([hidden]) {
+    display: none;
+  }
+
+  #below figcaption {
+    display: none;
+  }
+}
+
+/* A phone on its side has little height, so the story gives way to the chart. */
+@media (max-height: 480px) {
+  .brand p,
+  #files:not([hidden]) {
+    display: none;
+  }
+}
