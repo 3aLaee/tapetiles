@@ -1,0 +1,46 @@
+{
+  "name": "tapetiles",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Read zoomable trade history from static files, in the browser or Node",
+  "license": "MIT OR Apache-2.0",
+  "type": "module",
+  "sideEffects": false,
+  "engines": {
+    "node": ">=22"
+  },
+  "files": [
+    "dist",
+    "src",
+    "LICENSE-*"
+  ],
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./lightweight-charts": {
+      "types": "./dist/lightweight-charts.d.ts",
+      "default": "./dist/lightweight-charts.js"
+    }
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "check": "tsc -p tsconfig.json",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "hyparquet": "1.35.3"
+  },
+  "peerDependencies": {
+    "lightweight-charts": "^5"
+  },
+  "peerDependenciesMeta": {
+    "lightweight-charts": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "lightweight-charts": "5.4.0"
+  }
+}
