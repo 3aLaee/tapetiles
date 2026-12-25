@@ -811,6 +811,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "tapetiles-bench"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "clap",
+ "tapetiles-core",
+ "tapetiles-pack",
+]
+
+[[package]]
 name = "tapetiles-core"
 version = "0.1.0"
 dependencies = [
