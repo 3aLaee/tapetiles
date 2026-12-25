@@ -79,4 +79,4 @@ Then show it in your own chart with the [TypeScript reader](js/README.md).
 
 ## License
 
-[MIT](LICENSE-MIT) or [Apache 2.0](LICENSE-APACHE), whichever you prefer. The [file layout](spec/LAYOUT.md) and the test data are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
+[Apache 2.0](LICENSE-APACHE). The [file layout](spec/LAYOUT.md) and the test data are [CC0](https://creativecommons.org/publicdomain/zero/1.0/).
