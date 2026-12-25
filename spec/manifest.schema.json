@@ -1,0 +1,135 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "TapeTiles manifest, version 1",
+  "type": "object",
+  "required": [
+    "format",
+    "version",
+    "generator",
+    "symbol",
+    "base",
+    "quote",
+    "price_decimals",
+    "qty_decimals",
+    "first",
+    "last",
+    "trades",
+    "levels",
+    "bins",
+    "gaps",
+    "source"
+  ],
+  "properties": {
+    "format": { "const": "tapetiles" },
+    "version": { "const": 1 },
+    "generator": { "type": "string" },
+    "symbol": { "type": "string", "minLength": 1 },
+    "base": { "type": ["string", "null"] },
+    "quote": { "type": ["string", "null"] },
+    "price_decimals": { "$ref": "#/$defs/decimals" },
+    "qty_decimals": { "$ref": "#/$defs/decimals" },
+    "first": { "$ref": "#/$defs/time" },
+    "last": { "$ref": "#/$defs/time" },
+    "trades": {
+      "type": "object",
+      "required": ["rows", "has_ids", "files"],
+      "properties": {
+        "rows": { "$ref": "#/$defs/positive" },
+        "has_ids": { "type": "boolean" },
+        "files": { "$ref": "#/$defs/files" }
+      }
+    },
+    "levels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["name", "step", "rows", "files"],
+        "properties": {
+          "name": { "type": "string", "pattern": "^[1-9][0-9]*[smhd]$" },
+          "step": { "$ref": "#/$defs/positive" },
+          "rows": { "$ref": "#/$defs/positive" },
+          "files": { "$ref": "#/$defs/files" }
+        }
+      }
+    },
+    "bins": {
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "required": ["step", "bin_size", "rows", "files"],
+          "properties": {
+            "step": { "const": 60000000 },
+            "bin_size": { "$ref": "#/$defs/positive" },
+            "rows": { "$ref": "#/$defs/positive" },
+            "files": { "$ref": "#/$defs/files" }
+          }
+        }
+      ]
+    },
+    "gaps": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["from", "to", "kind", "note"],
+        "properties": {
+          "from": { "$ref": "#/$defs/time" },
+          "to": { "$ref": "#/$defs/time" },
+          "kind": { "enum": ["halt", "missing"] },
+          "note": { "type": ["string", "null"] }
+        }
+      }
+    },
+    "source": {
+      "type": "object",
+      "required": ["name", "synthetic", "url", "licence", "attribution", "changes", "inputs"],
+      "properties": {
+        "name": { "type": "string" },
+        "synthetic": { "type": "boolean" },
+        "url": { "type": ["string", "null"] },
+        "licence": { "type": ["string", "null"] },
+        "attribution": { "type": ["string", "null"] },
+        "changes": { "type": ["string", "null"] },
+        "inputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["name", "sha256", "bytes"],
+            "properties": {
+              "name": { "type": "string" },
+              "sha256": { "$ref": "#/$defs/sha256" },
+              "bytes": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+            }
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "decimals": { "type": "integer", "minimum": 0, "maximum": 18 },
+    "time": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+    "positive": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 },
+    "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "sha256", "rows", "first", "last", "bytes", "footer_bytes"],
+        "properties": {
+          "path": {
+            "type": "string",
+            "pattern": "^(trades|bars/[1-9][0-9]*[smhd]|bins/1m)/([0-9]{4}-[0-9]{2}|[0-9]{4}|all)-[0-9]{3,}-[0-9a-f]{16}\\.parquet$"
+          },
+          "sha256": { "$ref": "#/$defs/sha256" },
+          "rows": { "$ref": "#/$defs/positive" },
+          "first": { "$ref": "#/$defs/time" },
+          "last": { "$ref": "#/$defs/time" },
+          "bytes": { "$ref": "#/$defs/positive" },
+          "footer_bytes": { "$ref": "#/$defs/positive" }
+        }
+      }
+    }
+  }
+}

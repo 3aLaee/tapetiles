@@ -1,0 +1,36 @@
+# secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+
+# dependencies and build output
+target/
+node_modules/
+dist/
+build/
+*.tsbuildinfo
+.venv/
+__pycache__/
+
+# market data: only fixtures under a fixtures/ folder are tracked
+*.parquet
+*.csv
+*.csv.gz
+*.zip
+!**/fixtures/**
+
+# tooling and runtime
+coverage/
+.cache/
+tmp/
+logs/
+*.log
+
+# editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
