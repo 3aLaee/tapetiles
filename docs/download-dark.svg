@@ -1,17 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 200" width="800" height="200" role="img" aria-labelledby="t d" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 252" width="840" height="252" role="img" aria-labelledby="t d" font-family="'Segoe UI Variable Text', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Noto Sans', Helvetica, Arial, sans-serif">
 <title id="t">Downloaded to zoom from 21 months to single trades</title>
 <desc id="d">CSV: 1,953 MB; CSV, gzipped: 408 MB; Parquet: 299 MB; TapeTiles: 0.6 MB. 50 million synthetic trades.</desc>
-<text x="0" y="18" fill="#e6edf3" font-size="16" font-weight="600" text-anchor="start">Downloaded to zoom from 21 months to single trades</text>
-<text x="120" y="61" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">CSV</text>
-<path fill="#34434d" d="M132 44h556.00a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H132z"/>
-<text x="702.0" y="61" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start">1,953 MB</text>
-<text x="120" y="99" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">CSV, gzipped</text>
-<path fill="#34434d" d="M132 82h113.06a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H132z"/>
-<text x="259.1" y="99" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start">408 MB</text>
-<text x="120" y="137" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">Parquet</text>
-<path fill="#34434d" d="M132 120h81.70a4 4 0 0 1 4 4v16a4 4 0 0 1 -4 4H132z"/>
-<text x="227.7" y="137" fill="#e6edf3" font-size="14" font-weight="400" text-anchor="start">299 MB</text>
-<text x="120" y="175" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="end">TapeTiles</text>
-<path fill="#4a9ad6" d="M132 158h2.00a1 1 0 0 1 1 1v22a1 1 0 0 1 -1 1H132z"/>
-<text x="145" y="175" fill="#e6edf3" font-size="14" font-weight="600" text-anchor="start">0.6 MB</text>
+<rect x=".5" y=".5" width="839" height="251" rx="12" fill="none" stroke="#262c36"/>
+<text x="24" y="46" fill="#f0f6fc" font-size="28" font-weight="600" text-anchor="start">0.6 MB</text>
+<text x="24" y="68" fill="#9198a1" font-size="14" font-weight="400" text-anchor="start">Downloaded to zoom from 21 months to single trades</text>
+<text x="24" y="117" fill="#9198a1" font-size="14" font-weight="400" text-anchor="start">CSV</text>
+<rect x="132" y="107" width="588.00" height="10" rx="3" fill="#3a424d"/>
+<text x="816" y="117" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">1,953 MB</text>
+<text x="24" y="149" fill="#9198a1" font-size="14" font-weight="400" text-anchor="start">CSV, gzipped</text>
+<rect x="132" y="139" width="122.92" height="10" rx="3" fill="#3a424d"/>
+<text x="816" y="149" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">408 MB</text>
+<text x="24" y="181" fill="#9198a1" font-size="14" font-weight="400" text-anchor="start">Parquet</text>
+<rect x="132" y="171" width="89.99" height="10" rx="3" fill="#3a424d"/>
+<text x="816" y="181" fill="#9198a1" font-size="14" font-weight="400" text-anchor="end">299 MB</text>
+<text x="24" y="213" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="start">TapeTiles</text>
+<rect x="132" y="203" width="4.00" height="10" rx="2" fill="#4a9ad6"/>
+<text x="816" y="213" fill="#f0f6fc" font-size="14" font-weight="600" text-anchor="end">0.6 MB</text>
 </svg>
