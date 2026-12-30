@@ -18,7 +18,7 @@ Straight from static files, with no backend.
 <p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/zoom-dark.webp">
-  <img src="docs/zoom-light.webp" width="840" alt="Zooming from 21 months of candles into a crash, down to its single trades">
+  <img src="docs/zoom-light.webp" width="840" alt="Zooming from 21 months of candles down to single trades and back out">
 </picture>
 </p>
 
@@ -46,7 +46,7 @@ Zooming all the way in downloads 3,000 times less than the same trades as CSV, a
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/download-dark.svg">
-  <img src="docs/download-light.svg" width="800" alt="Download needed to zoom from 21 months to single trades: CSV 1,953 MB, gzipped CSV 408 MB, Parquet 299 MB, TapeTiles 0.6 MB">
+  <img src="docs/download-light.svg" width="840" alt="Download needed to zoom from 21 months to single trades: CSV 1,953 MB, gzipped CSV 408 MB, Parquet 299 MB, TapeTiles 0.6 MB">
 </picture>
 
 ## Input
